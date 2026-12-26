@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist memo sheet -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,26h40c3.3,0 6,2.7 6,6v44c0,3.3 -2.7,6 -6,6H34c-3.3,0 -6,-2.7 -6,-6V32c0,-3.3 2.7,-6 6,-6z" />
+    <!-- Dot + line rows echoing EverMemo bullet cards -->
+    <path
+        android:fillColor="#2BA84A"
+        android:pathData="M39,43a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0zM48,41h21v4H48z" />
+    <path
+        android:fillColor="#2BA84A"
+        android:pathData="M39,55a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0zM48,53h17v4H48z" />
+    <path
+        android:fillColor="#2BA84A"
+        android:pathData="M39,67a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0zM48,65h12v4H48z" />
+</vector>

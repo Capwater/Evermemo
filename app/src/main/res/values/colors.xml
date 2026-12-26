@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_window">#F4F5F3</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_card_pressed">#F0F2EE</color>
+    <color name="border_card">#E5E7E3</color>
+    <color name="divider">#EAECE8</color>
+    <color name="accent_green">#2BA84A</color>
+    <color name="accent_green_ripple">#33FFFFFF</color>
+    <color name="icon_ripple">#1F000000</color>
+    <color name="text_primary">#222423</color>
+    <color name="text_secondary">#8E9490</color>
+    <color name="text_hint">#B1B7B3</color>
+    <color name="icon_default">#5C635E</color>
+    <color name="danger">#C94A4A</color>
+    <color name="white">#FFFFFF</color>
+</resources>

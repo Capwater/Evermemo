@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EverMemo</string>
+    <string name="empty_hint">还没有便签\n点右下角开始记录</string>
+    <string name="editor_hint">记点什么…</string>
+    <string name="cd_new_memo">新建便签</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_bullet">圆点列表</string>
+    <string name="cd_delete">删除</string>
+    <string name="delete_title">删除这条便签？</string>
+    <string name="delete_message">删除后无法恢复。</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+</resources>
