@@ -7,6 +7,11 @@
     <string name="cd_back">返回</string>
     <string name="cd_bullet">圆点列表</string>
     <string name="cd_delete">删除</string>
+    <string name="cd_settings">设置</string>
+    <string name="settings_title">设置</string>
+    <string name="setting_open_new_title">启动时直接新建便签</string>
+    <string name="setting_open_new_desc">打开应用后自动进入新便签编辑状态</string>
+    <string name="action_close">完成</string>
     <string name="delete_title">删除这条便签？</string>
     <string name="delete_message">删除后无法恢复。</string>
     <string name="action_cancel">取消</string>

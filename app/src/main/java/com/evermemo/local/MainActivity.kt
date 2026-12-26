@@ -5,10 +5,12 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.widget.ImageButton
+import android.widget.Switch
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
@@ -31,9 +33,14 @@ class MainActivity : Activity() {
         recyclerView = findViewById(R.id.recycler_memos)
         emptyView = findViewById(R.id.text_empty)
         val topBar: View = findViewById(R.id.top_bar)
+        val btnSettings: ImageButton = findViewById(R.id.btn_settings)
         val btnNew: ImageButton = findViewById(R.id.btn_new)
 
         applyInsets(topBar, btnNew)
+
+        btnSettings.setOnClickListener {
+            showSettingsDialog()
+        }
 
         adapter = MemoAdapter(
             onClick = { memo ->
@@ -53,6 +60,10 @@ class MainActivity : Activity() {
         recyclerView.adapter = adapter
 
         btnNew.setOnClickListener {
+            openEditor(EditorActivity.NO_ID)
+        }
+
+        if (savedInstanceState == null && shouldOpenNewOnLaunch()) {
             openEditor(EditorActivity.NO_ID)
         }
     }
@@ -77,6 +88,37 @@ class MainActivity : Activity() {
             }
         }
         startActivity(intent)
+    }
+
+    private fun shouldOpenNewOnLaunch(): Boolean {
+        return getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+            .getBoolean(KEY_OPEN_NEW_ON_LAUNCH, false)
+    }
+
+    private fun setOpenNewOnLaunch(enabled: Boolean) {
+        getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_OPEN_NEW_ON_LAUNCH, enabled)
+            .apply()
+    }
+
+    private fun showSettingsDialog() {
+        val view = LayoutInflater.from(this).inflate(R.layout.dialog_settings, null)
+        val row: View = view.findViewById(R.id.row_open_new_on_launch)
+        val switchOpenNew: Switch = view.findViewById(R.id.switch_open_new_on_launch)
+        switchOpenNew.isChecked = shouldOpenNewOnLaunch()
+        switchOpenNew.setOnCheckedChangeListener { _, isChecked ->
+            setOpenNewOnLaunch(isChecked)
+        }
+        row.setOnClickListener {
+            switchOpenNew.isChecked = !switchOpenNew.isChecked
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.settings_title)
+            .setView(view)
+            .setPositiveButton(R.string.action_close, null)
+            .show()
     }
 
     private fun confirmDelete(memo: Memo) {
@@ -133,5 +175,10 @@ class MainActivity : Activity() {
             btnNew.requestLayout()
             insets
         }
+    }
+
+    companion object {
+        private const val PREFS_NAME = "evermemo_prefs"
+        private const val KEY_OPEN_NEW_ON_LAUNCH = "open_new_on_launch"
     }
 }
