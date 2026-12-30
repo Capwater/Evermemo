@@ -11,6 +11,7 @@
     <color name="text_primary">#222423</color>
     <color name="text_secondary">#8E9490</color>
     <color name="text_hint">#B1B7B3</color>
+    <color name="bullet_dot">#9EA4A0</color>
     <color name="icon_default">#5C635E</color>
     <color name="danger">#C94A4A</color>
     <color name="white">#FFFFFF</color>

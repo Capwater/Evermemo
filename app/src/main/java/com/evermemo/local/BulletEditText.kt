@@ -2,7 +2,11 @@ package com.evermemo.local
 
 import android.content.Context
 import android.text.Editable
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.Spanned
 import android.text.TextWatcher
+import android.text.style.ForegroundColorSpan
 import android.util.AttributeSet
 import android.widget.EditText
 import kotlin.math.max
@@ -22,6 +26,7 @@ class BulletEditText @JvmOverloads constructor(
 
     var onBulletStateChanged: ((isBulleted: Boolean) -> Unit)? = null
 
+    private val bulletColor = context.getColor(R.color.bullet_dot)
     private var isApplyingBulletEdit = false
     private var pendingNewlinePos = -1
 
@@ -52,6 +57,7 @@ class BulletEditText @JvmOverloads constructor(
                 if (nlPos > 0 && nlPos < editable.length && editable[nlPos] == '\n') {
                     handleNewlineAfter(editable, nlPos)
                 }
+                applyBulletColorSpans(editable, bulletColor)
                 notifyBulletState()
             }
         })
@@ -61,6 +67,7 @@ class BulletEditText @JvmOverloads constructor(
         isApplyingBulletEdit = true
         try {
             setText(content)
+            text?.let { applyBulletColorSpans(it, bulletColor) }
         } finally {
             isApplyingBulletEdit = false
         }
@@ -141,6 +148,7 @@ class BulletEditText @JvmOverloads constructor(
         } finally {
             isApplyingBulletEdit = false
         }
+        applyBulletColorSpans(editable, bulletColor)
         notifyBulletState()
     }
 
@@ -211,8 +219,71 @@ class BulletEditText @JvmOverloads constructor(
         return cs.length
     }
 
+    private class BulletColorSpan(color: Int) : ForegroundColorSpan(color)
+
     companion object {
         const val BULLET_PREFIX = "• "
+
+        fun styleBullets(content: String, color: Int): CharSequence {
+            if (!content.contains(BULLET_PREFIX)) return content
+            var spannable: SpannableString? = null
+            var lineStart = 0
+            while (lineStart < content.length) {
+                if (content.startsWith(BULLET_PREFIX, lineStart)) {
+                    val s = spannable ?: SpannableString(content).also { spannable = it }
+                    s.setSpan(
+                        BulletColorSpan(color),
+                        lineStart,
+                        lineStart + 1,
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+                }
+                val nl = content.indexOf('\n', lineStart)
+                if (nl == -1) break
+                lineStart = nl + 1
+            }
+            return spannable ?: content
+        }
+
+        private fun applyBulletColorSpans(editable: Spannable, color: Int) {
+            val expectedStarts = HashSet<Int>()
+            var lineStart = 0
+            val len = editable.length
+            while (lineStart < len) {
+                if (lineStart + BULLET_PREFIX.length <= len &&
+                    editable[lineStart] == '•' &&
+                    editable[lineStart + 1] == ' '
+                ) {
+                    expectedStarts.add(lineStart)
+                }
+                var nl = lineStart
+                while (nl < len && editable[nl] != '\n') nl++
+                if (nl >= len) break
+                lineStart = nl + 1
+            }
+
+            val existing = editable.getSpans(0, len, BulletColorSpan::class.java)
+            val covered = HashSet<Int>()
+            for (span in existing) {
+                val start = editable.getSpanStart(span)
+                val end = editable.getSpanEnd(span)
+                if (end == start + 1 && expectedStarts.contains(start) && covered.add(start)) {
+                    continue
+                }
+                editable.removeSpan(span)
+            }
+
+            for (start in expectedStarts) {
+                if (!covered.contains(start)) {
+                    editable.setSpan(
+                        BulletColorSpan(color),
+                        start,
+                        start + 1,
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+                }
+            }
+        }
 
         fun isEffectivelyEmpty(content: String): Boolean {
             if (content.isBlank()) return true

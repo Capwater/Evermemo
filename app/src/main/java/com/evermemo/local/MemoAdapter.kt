@@ -52,9 +52,10 @@ class MemoAdapter(
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val textContent: TextView = itemView.findViewById(R.id.text_content)
         private val textTime: TextView = itemView.findViewById(R.id.text_time)
+        private val bulletColor: Int = itemView.context.getColor(R.color.bullet_dot)
 
         fun bind(memo: Memo, onClick: (Memo) -> Unit, onLongClick: (Memo) -> Unit) {
-            textContent.text = memo.content.trimEnd()
+            textContent.text = BulletEditText.styleBullets(memo.content.trimEnd(), bulletColor)
             textTime.text = MemoTimeFormatter.format(memo.updatedAt)
             itemView.setOnClickListener { onClick(memo) }
             itemView.setOnLongClickListener {
